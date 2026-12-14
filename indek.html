@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MENSTYLE - Toko fashion pria modern">
+  <title>MENSTYLE - Fashion Pria</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">MEN<span>STYLE.</span></a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#produk">Produk</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+
+    <button class="cart-button" onclick="toggleCart()">
+      🛒 Keranjang <span id="cart-count">0</span>
+    </button>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow">NEW COLLECTION 2026</p>
+      <h1>TAMPIL KEREN.<br>JADI DIRI SENDIRI.</h1>
+      <p>Temukan koleksi fashion pria terbaik dengan gaya modern dan harga bersahabat.</p>
+      <a href="#produk" class="primary-button">BELANJA SEKARANG →</a>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div>🚚 Gratis Ongkir*</div>
+    <div>⭐ Produk Berkualitas</div>
+    <div>🔒 Belanja Aman</div>
+    <div>💬 Layanan Pelanggan</div>
+  </section>
+
+  <main class="container" id="produk">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">PILIHAN TERBAIK</p>
+        <h2>Produk Pilihan</h2>
+      </div>
+      <input type="search" id="search" placeholder="Cari produk..." oninput="renderProducts()">
+    </div>
+
+    <div class="filters">
+      <button class="filter active" onclick="filterProducts('Semua', this)">Semua</button>
+      <button class="filter" onclick="filterProducts('Baju', this)">Baju</button>
+      <button class="filter" onclick="filterProducts('Celana', this)">Celana</button>
+    </div>
+
+    <div class="product-grid" id="product-list"></div>
+  </main>
+
+  <section class="about" id="tentang">
+    <p class="eyebrow">ABOUT MENSTYLE</p>
+    <h2>Gaya Pria, Pilihan Tanpa Batas.</h2>
+    <p>MENSTYLE hadir untuk membantu pria tampil percaya diri melalui koleksi pakaian yang nyaman, berkualitas, dan mengikuti tren.</p>
+  </section>
+
+  <footer id="kontak">
+    <div class="logo">MEN<span>STYLE.</span></div>
+    <p>Fashion pria untuk setiap kesempatan.</p>
+    <p>Hubungi kami untuk informasi dan pemesanan.</p>
+    <p class="copyright">© 2026 MENSTYLE. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Keranjang Belanja -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <aside class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+      <h2>Keranjang Belanja</h2>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-footer">
+      <h3>Total: <span id="cart-total">Rp0</span></h3>
+      <button class="checkout-button" onclick="checkout()">Checkout</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
